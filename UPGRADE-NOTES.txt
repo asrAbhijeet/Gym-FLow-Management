@@ -1,0 +1,8 @@
+GymFlow Major Project Upgrade
+
+Added Member demo role, member dashboard, daily workout checklist, workout history, weight check-ins, membership summary and simulated payment checkout. Existing Admin and Front Desk features are retained.
+
+Run: python -m http.server 5173
+Open: http://localhost:5173
+
+Payment is simulated only; no money is collected. Roles are demo switches, not secure authentication. Browser localStorage is not a shared database.

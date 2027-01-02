@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d1118" />
+  <meta name="description" content="A local-first Gym Management System for member records, membership plans and fee tracking." />
+  <title>GymFlow — Gym Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="GymFlow home" data-page="dashboard">
+        <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 12v8M9 9v14M23 9v14M27 12v8M9 16h14M3 13h2v6H3zM27 13h2v6h-2z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="brand-copy"><strong>GYMFLOW</strong><small>MANAGEMENT SUITE</small></span>
+      </a>
+
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-page="dashboard"><span class="nav-icon">▦</span><span>Overview</span></button>
+        <button class="nav-item" data-page="members"><span class="nav-icon">♙</span><span>Members</span><span class="nav-count" id="navMemberCount">0</span></button>
+        <button class="nav-item" data-page="plans"><span class="nav-icon">▤</span><span>Membership plans</span></button>
+        <button class="nav-item" data-page="payments"><span class="nav-icon">◈</span><span>Fee tracking</span></button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="local-card">
+          <div class="local-icon"><span></span></div>
+          <div><strong>Local workspace</strong><small>Your data stays in this browser</small></div>
+        </div>
+        <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span><span>Settings & data</span></button>
+        <div class="sidebar-foot"><span class="status-dot"></span> SYSTEM ONLINE <span class="version">v1.0</span></div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 12v8M9 9v14M23 9v14M27 12v8M9 16h14M3 13h2v6H3zM27 13h2v6h-2z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><strong>GYMFLOW</strong></div>
+        <div class="topbar-left"><div class="breadcrumb"><span>Workspace</span><span class="crumb-slash">/</span><strong id="breadcrumbPage">Overview</strong></div></div>
+        <div class="topbar-actions">
+          <label class="global-search" aria-label="Search members">
+            <span class="search-icon">⌕</span>
+            <input id="globalSearch" type="search" placeholder="Search members..." autocomplete="off" />
+            <kbd>↵</kbd>
+          </label>
+          <div class="role-wrap"><span class="role-caption">VIEW AS</span><select id="roleSelect" aria-label="Choose demo role"><option value="admin">Admin</option><option value="frontdesk">Front desk</option><option value="member">Member</option></select></div>
+          <div class="avatar avatar-admin" id="topAvatar">A</div>
+        </div>
+      </header>
+
+      <main class="content" id="mainContent" tabindex="-1"></main>
+      <footer class="app-footer"><span>GYMFLOW MANAGEMENT SYSTEM</span><span>LOCAL-FIRST WORKSPACE <i></i></span></footer>
+    </div>
+  </div>
+
+  <div id="modalRoot"></div>
+  <div id="toastRegion" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <script src="app.js"></script>
+</body>
+</html>
